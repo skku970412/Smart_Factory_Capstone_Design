@@ -1,40 +1,18 @@
-# Fault Diagnosis with Few-shot Learning (LSTM-WDCNN)
+# 베어링 결함 진단 · Siamese 네트워크와 WDCNN
 
-본 프로젝트는 스캡디에서 진행된 Fault Diagnosis with Few-shot Learning (LSTM-WDCNN) 프로젝트입니다. 본 프로젝트는 CWRU Ball Bearing 데이터를 이용하여, LSTM과 WDCNN을 사용하여 Fault Diagnosis를 수행합니다.
+CWRU 베어링 진동 신호를 이용해 소수의 학습 예시로 고장 유형을 구분하는 실험입니다. 학습 데이터 수와 신호의 잡음 수준이 바뀔 때 모델의 분류 결과가 어떻게 달라지는지 비교합니다.
 
-안돌아가는 코드입니다.
+> 이 저장소는 실험 당시의 코드와 로그를 보존합니다. 현재 상태에서 전체 학습이 정상 실행되지는 않습니다.
 
+## 실험을 따라가는 순서
 
-## 기술 스택
+| 단계 | 구현과 확인할 내용 |
+| --- | --- |
+| 데이터 준비 | [cwru.py](cwru.py)가 [메타데이터](metadata.txt)를 읽어 `Datasets/CWRU` 아래에서 신호를 찾습니다. |
+| 입력 구성 | [expAB.py](expAB.py)는 `12DriveEndFault` 신호를 2,048개 샘플 단위로 나눕니다. |
+| 모델 구성 | [models.py](models.py)에서 모델을 만들고 [siamese.py](siamese.py)에서 신호 쌍을 다루는 코드를 확인합니다. |
+| 실험 조건 | `expAB.py`의 `snrs`에는 −4~10 dB의 잡음 조건과 잡음을 추가하지 않는 조건이 있습니다. |
 
-본 프로젝트는 다음과 같은 기술 스택으로 작성되었습니다.
+## 재현 시 확인할 사항
 
-- 언어: Python 3.6.0
-- 라이브러리: TensorFlow 2.4.0, Keras 2.4.0
-
-## 기능
-
-본 프로젝트는 다음과 같은 기능을 제공합니다.
-
-- CWRU Ball Bearing 데이터를 불러와서 전처리를 수행합니다.
-- LSTM과 WDCNN을 사용하여 Fault Diagnosis를 수행합니다.
-- Few-shot Learning을 위해 LSTM과 WDCNN을 연결합니다.
-
-## 실행 방법
-
-본 프로젝트를 실행하기 위해서는 다음과 같은 단계를 수행해야 합니다.
-
-1. Python 3.6.0을 설치합니다.
-2. TensorFlow 2.4.0과 Keras 2.4.0을 설치합니다.
-3. 본 프로젝트를 다운로드합니다.
-4. `data` 폴더에 CWRU Ball Bearing 데이터를 다운로드합니다.
-5. `exp어쩌고.py` 파일을 실행합니다.
-
-## 라이선스
-
-본 프로젝트는 MIT 라이선스를 따릅니다.
-
-
-## 라이선스
-
-
+기존 환경 기록은 Python 3.6, TensorFlow 2.4, Keras 2.4입니다. 원본 데이터의 위치와 [오류 기록](error.txt)을 먼저 확인하고, 데이터 로더의 단일 배치 출력 크기가 모델 입력과 맞는지 점검하세요. [학습 손실 기록](loss.txt)은 당시 실행을 추적하기 위한 자료입니다.
